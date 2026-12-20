@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Boxes, Menu, X } from "lucide-react";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -23,7 +23,7 @@ const Navigation = () => {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2">
-            <img src="/placeholder.svg" alt="DuikEnterprises Logo" className="h-8 w-auto" />
+            <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground"><Boxes className="h-5 w-5" /></span>
             <span className="font-bold text-xl text-primary hover:text-primary-light transition-smooth">DuikEnterprises</span>
           </Link>
 

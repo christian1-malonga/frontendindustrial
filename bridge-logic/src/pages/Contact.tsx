@@ -17,6 +17,9 @@ import {
   Truck
 } from "lucide-react";
 
+// Address of the Django contact API (../backend).
+const API_URL = (import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000").replace(/\/$/, "");
+
 const Contact = () => {
   const { toast } = useToast();
   const [formData, setFormData] = useState({
@@ -57,7 +60,7 @@ const Contact = () => {
     }
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/api/contacts/", {
+      const response = await fetch(`${API_URL}/api/contacts/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -80,16 +83,14 @@ const Contact = () => {
         setCompany("");
         setDepartment("");
       } else {
-        const errorData = await response.json();
-        console.error("Error sending message:", errorData);
+        const errorData = await response.json().catch(() => ({}));
         toast({
           title: "Failed to Send Message",
           description: errorData.detail || "An unexpected error occurred. Please try again.",
           variant: "destructive"
         });
       }
-    } catch (error) {
-      console.error("Network error:", error);
+    } catch {
       toast({
         title: "Network Error",
         description: "Could not connect to the server. Please check your connection.",
