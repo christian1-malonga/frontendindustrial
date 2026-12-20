@@ -41,7 +41,7 @@ enquiry, protects against spam and gives the team an administration panel to fol
 <p align="center"><img src="docs/contact.jpg" alt="Contact form" width="720"></p>
 
 ```mermaid
-flowchart LR
+flowchart TB
     F[Contact form] -->|POST /api/contacts/| T{Rate limit<br/>5 per hour}
     T -- exceeded --> E1[429 with a readable message]
     T -- ok --> H{Honeypot<br/>field filled?}
